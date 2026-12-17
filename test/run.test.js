@@ -29,3 +29,35 @@ test('accepts valid --min-dev-buy and --interval values', async () => {
   await run({ _: [], once: true, webhook, 'min-dev-buy': '0', interval: '15' });
   assert.equal(discordPosts().length, fx['stream-recent'].events.length);
 });
+
+test('249: retry on HTTP 429 with retry_after from JSON body', async () => {
+  reset();
+  let callCount = 0;
+  globalThis.fetch = async (url, init) => {
+    callCount++;
+    if (callCount === 1) {
+      return new Response(JSON.stringify({ error: { retry_after: 0.01 } }), { status: 429, headers: { 'content-type': 'application/json' } });
+    }
+    return new Response(null, { status: 204 });
+  };
+  const { post } = await import('../index.js');
+  const result = await post('https://discord.example/webhook', { type: 'launch', mint: 'test123' });
+  assert.equal(result, true);
+  assert.equal(callCount, 2);
+});
+
+test('250: retry on HTTP 429 with Retry-After header', async () => {
+  reset();
+  let callCount = 0;
+  globalThis.fetch = async (url, init) => {
+    callCount++;
+    if (callCount === 1) {
+      return new Response(null, { status: 429, headers: { 'Retry-After': '0.02' } });
+    }
+    return new Response(null, { status: 204 });
+  };
+  const { post } = await import('../index.js');
+  const result = await post('https://discord.example/webhook', { type: 'launch', mint: 'test123' });
+  assert.equal(result, true);
+  assert.equal(callCount, 2);
+});
