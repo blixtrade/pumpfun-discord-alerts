@@ -18,8 +18,20 @@ export function message(e) {
 }
 
 export async function post(webhook, e) {
-  const r = await fetch(webhook, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(message(e)) });
-  if (r.status === 429) await sleep(2000);
+  const doPost = async () => await fetch(webhook, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(message(e)) });
+  
+  let r = await doPost();
+  if (r.status === 429) {
+    let retryAfter = 2;
+    try {
+      const body = await r.json();
+      if (body.retry_after) retryAfter = Number(body.retry_after);
+    } catch {}
+    const headerVal = r.headers.get('Retry-After');
+    if (headerVal) retryAfter = Math.max(retryAfter, Number(headerVal));
+    await sleep(retryAfter * 1000);
+    r = await doPost();
+  }
   return r.ok;
 }
 
