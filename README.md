@@ -7,15 +7,15 @@ pump.fun Discord alerts: post every new launch or graduation (bonding curve comp
   &nbsp;<a href="https://memecoinapi.com/keys"><b>Get an API key &rarr;</b></a>
 </p>
 
-![license](https://img.shields.io/badge/license-MIT-green) ![node](https://img.shields.io/badge/node-%3E%3D18-blue) ![deps](https://img.shields.io/badge/dependencies-0-brightgreen)
+[![npm version](https://img.shields.io/npm/v/pumpfun-discord-alerts?color=14f195)](https://www.npmjs.com/package/pumpfun-discord-alerts) [![npm downloads](https://img.shields.io/npm/dm/pumpfun-discord-alerts)](https://www.npmjs.com/package/pumpfun-discord-alerts) ![license](https://img.shields.io/badge/license-MIT-green) ![node](https://img.shields.io/badge/node-%3E%3D18-blue) ![deps](https://img.shields.io/badge/dependencies-0-brightgreen)
 
 ## Quick start
 
 ```bash
 export MEMECOINAPI_KEY=c2a_your_key        # PowerShell: $env:MEMECOINAPI_KEY="c2a_your_key"
-DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/... npx github:blixtrade/pumpfun-discord-alerts
-npx github:blixtrade/pumpfun-discord-alerts graduations
-npx github:blixtrade/pumpfun-discord-alerts --min-dev-buy 2
+DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/... npx pumpfun-discord-alerts
+npx pumpfun-discord-alerts graduations
+npx pumpfun-discord-alerts --min-dev-buy 2
 ```
 
 Make the key at [memecoinapi.com/keys](https://memecoinapi.com/keys). Calls cost a fraction of a cent each from prepaid credit; see [pricing](https://memecoinapi.com/pricing).
@@ -29,7 +29,7 @@ Make the key at [memecoinapi.com/keys](https://memecoinapi.com/keys). Calls cost
 ```bash
 export DISCORD_WEBHOOK_URL=https://discord.com/api/webhooks/...
 export MEMECOINAPI_KEY=c2a_your_key
-npx github:blixtrade/pumpfun-discord-alerts graduations
+npx pumpfun-discord-alerts graduations
 ```
 
 ## What it looks like
@@ -50,7 +50,7 @@ npx github:blixtrade/pumpfun-discord-alerts graduations
 ## Use it from Node
 
 ```bash
-npm install github:blixtrade/pumpfun-discord-alerts
+npm install pumpfun-discord-alerts
 ```
 
 ```js
