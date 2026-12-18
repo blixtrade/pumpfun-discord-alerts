@@ -50,15 +50,21 @@ export async function run(args) {
   const interval = numFlag(args.interval, 'interval', 1, 15);
   const webhook = args.webhook || process.env.DISCORD_WEBHOOK_URL;
   if (!webhook) throw new Error('Set DISCORD_WEBHOOK_URL (Discord channel settings > Integrations > Webhooks).');
-  const type = args._[0] === 'graduations' ? 'graduations' : 'launches';
+  const mode = args._[0];
+  const types = (mode === 'all' || mode === 'both') ? ['launches', 'graduations'] : (mode === 'graduations') ? ['graduations'] : ['launches'];
   const opts = { minDevBuy };
   const seen = new Set();
   let first = !args.once;
   for (;;) {
-    const d = await recent(type);
-    const fresh = (d.events || []).filter((e) => !seen.has(e.signature || e.mint)).reverse();
+    const events = [];
+    for (const type of types) {
+      const d = await recent(type);
+      events.push(...(d.events || []));
+    }
+    events.sort((a, b) => new Date(b.at || b.slot) - new Date(a.at || a.slot));
+    const fresh = events.filter((e) => !seen.has(e.signature || e.mint)).reverse();
     for (const e of fresh) { seen.add(e.signature || e.mint); if (!first && keep(e, opts)) await post(webhook, e); }
-    if (first) console.log('Watching ' + type + '. New ones go to Discord.');
+    if (first) console.log('Watching ' + types.join(', ') + '. New ones go to Discord.');
     first = false;
     if (args.once) return null;
     await sleep(interval * 1000);

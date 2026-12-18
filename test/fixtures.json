@@ -25,7 +25,7 @@
         "symbol": "Doug",
         "metadata_uri": "https://ipfs.io/ipfs/QmTJy49QRKcc8DpqvdyJoNpPuuB5qKK1DLkeXCTCCPmpTf",
         "creator": "79znLwCWKGcLDXcHBzEvbAG65fz6BtNAprWTuZAHskoi",
-        "curve": "31qJMm7R5kFFn8cevZCEhaXWJ7SbM63pQ1tqWEhKVPtT",
+        "curve": "31qJMm7R5kFF98cevZCEhaXWJ7SbM63pQ1tqWEhKVPtT",
         "creator_bought_sol": 0.078853827,
         "creator_bought_tokens": 2812944.827233,
         "signature": "52eoDNmjZCiJRtCNUski2NzapLqRdX4cdCTkdkGuWsv7Q7CoRksofSXymCQoSetiQZPeM6xWfBrPxoWmhSHC9LhR",
@@ -38,5 +38,36 @@
     "newest_at": "2026-11-28T20:57:27.000Z",
     "source": "pump.fun's own program logs from Solana RPC (logsSubscribe), kept in memory; older rows come from the same authority's signature history.",
     "stream": "wss://api.crypto2api.com/v1/memecoin/stream"
+  },
+  "stream-recent-graduations": {
+    "type": "graduations",
+    "events": [
+      {
+        "type": "graduation",
+        "launchpad": "pump.fun",
+        "mint": "Ggraduation1mint111111111111111111111111",
+        "name": "Graded Token A",
+        "symbol": "$GRAD-A",
+        "metadata_uri": "https://ipfs.io/ipfs/QmGradA",
+        "creator": "creator111111111111111111111111111111111111100",
+        "curve": "curve11111111111111111111111111111111111",
+        "signature": "gradsig11111111111111111111111111111111111111111",
+        "slot": 475096200,
+        "at": "2026-11-28T20:58:00.000Z"
+      },
+      {
+        "type": "graduation",
+        "launchpad": "pump.fun",
+        "mint": "Ggraduation2mint22222222222222222222222222",
+        "name": "Graded Token B",
+        "symbol": "$GRAD-B",
+        "metadata_uri": "https://ipfs.io/ipfs/QmGradB",
+        "creator": "creator222222222222222222222222222222222222200",
+        "curve": "curve22222222222222222222222222222222222",
+        "signature": "gradsig22222222222222222222222222222222222222222",
+        "slot": 475096150,
+        "at": "2026-11-28T20:57:30.000Z"
+      }
+    ]
   }
 }
