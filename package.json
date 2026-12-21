@@ -4,17 +4,21 @@
   "description": "pump.fun Discord alerts: post every new launch or graduation (bonding curve completed, now on PumpSwap) to a Discord channel through a webhook, with filters. Zero dependencies. memecoinapi.com",
   "type": "module",
   "main": "index.js",
-  "exports": "./index.js",
+  "exports": {
+    "types": "./index.d.ts",
+    "import": "./index.js"
+  },
   "bin": {
     "pumpfun-discord-alerts": "cli.js"
   },
   "files": [
     "index.js",
     "cli.js",
-    "lib"
+    "lib",
+    "index.d.ts"
   ],
   "scripts": {
-    "test": "node --test test/*.js"
+    "test": "node --test"
   },
   "keywords": [
     "memecoin",
@@ -48,5 +52,6 @@
   },
   "bugs": {
     "url": "https://github.com/blixtrade/pumpfun-discord-alerts/issues"
-  }
+  },
+  "types": "./index.d.ts"
 }
