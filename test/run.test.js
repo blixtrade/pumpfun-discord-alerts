@@ -61,3 +61,5 @@ test('250: retry on HTTP 429 with Retry-After header', async () => {
   assert.equal(result, true);
   assert.equal(callCount, 2);
 });
+
+test('an unknown positional mode is rejected', async () => { reset(); await assert.rejects(run({ _: ['graduation'], webhook }), /Unknown mode: graduation/); assert.equal(calls.length, 0); });
