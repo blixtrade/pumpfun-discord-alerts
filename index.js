@@ -51,6 +51,7 @@ export async function run(args) {
   const webhook = args.webhook || process.env.DISCORD_WEBHOOK_URL;
   if (!webhook) throw new Error('Set DISCORD_WEBHOOK_URL (Discord channel settings > Integrations > Webhooks).');
   const mode = args._[0];
+  if (mode !== undefined && !['launches', 'graduations', 'all', 'both'].includes(mode)) throw new Error('Unknown mode: ' + mode + '.\n' + USAGE);
   const types = (mode === 'all' || mode === 'both') ? ['launches', 'graduations'] : (mode === 'graduations') ? ['graduations'] : ['launches'];
   const opts = { minDevBuy };
   const seen = new Set();
